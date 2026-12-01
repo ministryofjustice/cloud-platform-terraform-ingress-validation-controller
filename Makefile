@@ -5,8 +5,9 @@
 #   - Kind cluster 'ing-validate' exists (or will be created)
 #   - Helm v3 is installed
 
-CONTROLLER_TAG  ?= v1.14.3
-CHART_VERSION   ?= 4.14.3
+CONTROLLER_TAG  ?= v1.15.16
+CONTROLLER_COMMIT ?= 29e7c87140a9d88ffd3cf26ff07852bb81dc0a4a
+CHART_VERSION   ?= 4.15.1
 IMAGE_NAME      ?= ingress-nginx-validator
 IMAGE_TAG       ?= $(CONTROLLER_TAG)-patched
 KIND_CLUSTER    ?= ing-validate
@@ -25,7 +26,8 @@ cluster: ## Create Kind cluster
 # ── Build & Load ──────────────────────────────────────────────
 build: ## Build the patched validator image
 	docker build -t $(IMAGE_NAME):$(IMAGE_TAG) \
-		--build-arg INGRESS_NGINX_VERSION=controller-$(CONTROLLER_TAG) .
+		--build-arg INGRESS_NGINX_VERSION=controller-$(CONTROLLER_TAG) \
+		--build-arg INGRESS_NGINX_COMMIT=$(CONTROLLER_COMMIT) .
 
 load: ## Load the image into the Kind cluster
 	kind load docker-image $(IMAGE_NAME):$(IMAGE_TAG) --name $(KIND_CLUSTER)

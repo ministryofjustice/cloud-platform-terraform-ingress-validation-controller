@@ -33,7 +33,7 @@ variable "memory_requests" {
 }
 
 variable "cpu_limits" {
-  description = "value for resources:limits CPU value"
+  description = "value for resources:limits CPU value. Set to \"\" for no CPU limit"
   default     = "6"
   type        = string
 }

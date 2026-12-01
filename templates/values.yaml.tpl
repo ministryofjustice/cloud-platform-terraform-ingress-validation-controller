@@ -88,7 +88,9 @@ controller:
   resources:
     limits:
       memory: ${memory_limits}
+%{ if cpu_limits != "" ~}
       cpu: ${cpu_limits}
+%{ endif ~}
     requests:
       memory: ${memory_requests}
       cpu: ${cpu_requests}

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Docker
+- Docker, logged in to `cgr.dev` with the Cloud Platform Chainguard credential (the base image is `cgr.dev/justice.gov.uk/ingress-nginx-controller`)
 - [Kind](https://kind.sigs.k8s.io/)
 - Helm v3
 - kubectl
@@ -14,10 +14,10 @@
 kind create cluster --name ing-validate
 
 # 2. Build the patched validator image
-docker build -t ingress-nginx-validator:v1.14.3-patched .
+docker build -t ingress-nginx-validator:v1.15.16-patched .
 
 # 3. Load it into Kind
-kind load docker-image ingress-nginx-validator:v1.14.3-patched --name ing-validate
+kind load docker-image ingress-nginx-validator:v1.15.16-patched --name ing-validate
 
 # 4. Add the ingress-nginx Helm repo
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
