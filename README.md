@@ -139,12 +139,15 @@ make test-invalid
 
 | Variable         | Default           | Description                            |
 |------------------|-------------------|----------------------------------------|
-| `CONTROLLER_TAG` | `v1.14.3`         | ingress-nginx controller version       |
-| `CHART_VERSION`  | `4.14.3`          | Helm chart version                     |
+| `CONTROLLER_TAG` | `v1.15.16`        | ingress-nginx controller version       |
+| `CONTROLLER_COMMIT` | `29e7c87140a9d88ffd3cf26ff07852bb81dc0a4a` | Expected commit for `CONTROLLER_TAG` in the source repo |
+| `CHART_VERSION`  | `4.15.1`          | Helm chart version                     |
 | `IMAGE_NAME`     | `ingress-nginx-validator` | Docker image name             |
 | `KIND_CLUSTER`   | `ing-validate`    | Kind cluster name                      |
 
-Override via `make build CONTROLLER_TAG=v1.15.0 CHART_VERSION=4.15.0`.
+Override via `make build CONTROLLER_TAG=<tag> CONTROLLER_COMMIT=<full commit SHA> CHART_VERSION=<chart>`. The build fails if the tag does not point at the expected commit.
+
+The controller source is [chainguard-forks/ingress-nginx](https://github.com/chainguard-forks/ingress-nginx), because upstream `kubernetes/ingress-nginx` is archived. The base image is the private `cgr.dev/justice.gov.uk/ingress-nginx-controller`, so building needs a `docker login cgr.dev` with the Cloud Platform Chainguard credential.
 
 ## CVE-2025-1974 Context
 

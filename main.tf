@@ -15,7 +15,7 @@ resource "helm_release" "nginx_ingress_validator" {
   namespace  = "ingress-controllers"
   repository = "https://kubernetes.github.io/ingress-nginx"
   timeout    = 600
-  version    = "4.14.3"
+  version    = "4.15.1"
 
   values = [templatefile("${path.module}/templates/values.yaml.tpl", {
     metrics_namespace           = "ingress-controllers"
