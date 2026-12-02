@@ -18,8 +18,23 @@ jobs:
           aws-region: ${{ vars.ECR_REGION }}
       - uses: aws-actions/amazon-ecr-login@062b18b96a7aff071d4dc91bc00c4c1a7945b076 #v2.0.1
         id: login-ecr
+      # The base image is in the private cgr.dev/justice.gov.uk registry. Log in with the
+      # Cloud Platform Chainguard credential from SSM (rotated with the
+      # "Manually Rotate Chainguard Secret" runbook).
+      - name: Log in to cgr.dev
+        run: |
+          set -euo pipefail
+          auth=$(aws ssm get-parameter --name "$CHAINGUARD_PARAMETER" --with-decryption \
+            --query Parameter.Value --output text | jq -r '.auths["cgr.dev"].auth' | base64 -d)
+          echo "::add-mask::${auth}"
+          echo "::add-mask::${auth#*:}"
+          echo "${auth#*:}" | docker login cgr.dev --username "${auth%%:*}" --password-stdin
+        env:
+          CHAINGUARD_PARAMETER: /cloud-platform/infrastructure/account/chainguard_registry_credentials
+      # --provenance and --sbom off: push one image manifest per build, so the ECR
+      # lifecycle policy (newest 10 entries) does not expire images still in use.
       - run: |
-          docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+          docker build --provenance=false --sbom=false -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
           docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
         env:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}
